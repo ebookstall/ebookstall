@@ -433,7 +433,7 @@ export const SellerDashboardContent: React.FC = () => {
                                                 disabled={isDeploying}
                                                 className="w-full h-12 bg-zinc-100 text-zinc-950 hover:bg-zinc-200 text-[10px] font-black uppercase tracking-[0.2em] transition-all shadow-xl"
                                             >
-                                                {isDeploying ? 'Synchronizing Intelligence...' : <><IconCloudUpload className="w-4 h-4 mr-3"/> Commit Changes to Workspace</>}
+                                                {isDeploying ? 'Synchronizing Data...' : <><IconCloudUpload className="w-4 h-4 mr-3"/> Commit Changes to Workspace</>}
                                             </Button>
                                         </div>
                                     </div>
@@ -501,9 +501,9 @@ export const SellerDashboardContent: React.FC = () => {
                     {activeTab === 'pricing' && (
                         <div className="max-w-4xl mx-auto space-y-12 animate-fade-in">
                             <header className="text-center space-y-4 mb-16">
-                                <h2 className="text-4xl font-bold tracking-tighter text-zinc-100">AI Subscription Plans</h2>
+                                <h2 className="text-4xl font-bold tracking-tighter text-zinc-100">Subscription Plans</h2>
                                 <p className="text-zinc-500 text-sm font-medium max-w-sm mx-auto leading-relaxed">
-                                    Unlock advanced agentic workflows and high-fidelity generation tools.
+                                    Unlock advanced professional workflows and high-fidelity publication tools.
                                 </p>
                             </header>
 
@@ -531,14 +531,14 @@ export const SellerDashboardContent: React.FC = () => {
                                     <div className="absolute top-4 right-4 px-3 py-1 bg-zinc-100 rounded-full text-zinc-950 text-[9px] font-black uppercase tracking-widest">Recommended</div>
                                     <div className="space-y-2">
                                         <h3 className="text-xl font-bold text-zinc-100">Studio Pro</h3>
-                                        <p className="text-xs text-zinc-500 font-medium">Full agentic AI generation ecosystem.</p>
+                                        <p className="text-xs text-zinc-500 font-medium">Full professional ecosystem.</p>
                                     </div>
                                     <div className="flex items-baseline gap-1">
                                         <span className="text-4xl font-bold text-zinc-100">₹499</span>
                                         <span className="text-zinc-600 text-[10px] font-bold uppercase">/ monthly</span>
                                     </div>
                                     <ul className="space-y-4">
-                                        {['Agentic Chapter Planning', 'Infinite AI Generations', 'Premium Layout Engines', 'Custom Domains (BETA)', 'Priority SEO Indexing'].map(f => (
+                                        {['Advanced Chapter Planning', 'Infinite Cloud Storage', 'Premium Layout Engines', 'Custom Domains (BETA)', 'Priority SEO Indexing'].map(f => (
                                             <li key={f} className="flex items-center gap-3 text-xs font-medium text-zinc-200">
                                                 <IconShieldCheck className="w-3.5 h-3.5 text-zinc-100" /> {f}
                                             </li>

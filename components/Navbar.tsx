@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import * as ReactRouterDOM from 'react-router-dom';
 import { useAppContext } from '../contexts/AppContext';
-import { IconMenu, IconX, IconArrowLeft, IconShoppingCart, IconStore } from '../constants';
+import { IconMenu, IconX, IconShoppingCart, IconStore } from '../constants';
 import { Button } from '../components/ui/button';
 import { cn } from '../lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const { Link, useNavigate, useLocation } = ReactRouterDOM as any;
 
 const Navbar: React.FC = () => {
-  const { currentUser, logout, cart } = useAppContext();
+  const { currentUser, cart } = useAppContext();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -20,28 +20,6 @@ const Navbar: React.FC = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const isStudio = location.pathname === '/ebookstudio';
-
-  if (isStudio) {
-      return (
-          <nav className="fixed top-0 left-0 right-0 z-[100] h-14 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md px-6 flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                  <div className="w-6 h-6 rounded bg-zinc-100 flex items-center justify-center">
-                      <div className="w-3 h-3 rounded-sm bg-zinc-950" />
-                  </div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-100">Studio Workspace</span>
-              </div>
-              <Button 
-                  variant="ghost"
-                  onClick={() => navigate('/dashboard')}
-                  className="h-8 px-3 rounded-md text-[10px] font-bold uppercase tracking-widest text-zinc-500 hover:text-zinc-100 hover:bg-zinc-900 transition-all"
-              >
-                  <IconArrowLeft className="w-3.5 h-3.5 mr-2" /> Exit Studio
-              </Button>
-          </nav>
-      );
-  }
 
   return (
     <nav className={cn(
@@ -62,7 +40,7 @@ const Navbar: React.FC = () => {
                 <div className="flex items-center gap-8 h-full">
                     <Link to="/store" className="flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500 hover:text-zinc-100 transition-all group py-2">
                         <IconStore className="w-4 h-4 group-hover:scale-110 transition-transform text-zinc-600 group-hover:text-zinc-100" />
-                        Library
+                        Marketplace
                     </Link>
                     <Link to="/pricing" className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500 hover:text-zinc-100 transition-all py-2">
                         Pricing
@@ -89,10 +67,10 @@ const Navbar: React.FC = () => {
                         <div className="flex items-center gap-4">
                             <Link to="/dashboard" className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500 hover:text-zinc-100 transition-all">Dashboard</Link>
                             <Button 
-                              onClick={() => navigate('/ebookstudio')}
+                              onClick={() => navigate('/dashboard')}
                               className="rounded-lg h-9 px-5 bg-zinc-100 text-zinc-950 hover:bg-white text-[10px] font-black uppercase tracking-[0.2em] transition-all shadow-xl"
                             >
-                              Create
+                              Sell Ebooks
                             </Button>
                         </div>
                     ) : (
@@ -141,7 +119,7 @@ const Navbar: React.FC = () => {
 
                     <div className="flex flex-col gap-8">
                         {[
-                            { label: "Library", href: "/store" },
+                            { label: "Marketplace", href: "/store" },
                             { label: "Pricing", href: "/pricing" },
                             { label: "Dashboard", href: "/dashboard" }
                         ].map((link) => (

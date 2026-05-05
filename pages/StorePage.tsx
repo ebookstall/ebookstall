@@ -142,7 +142,7 @@ const StorePage: React.FC = () => {
                              </div>
                         </div>
 
-                        {/* Right Column: Detailed Intelligence Area */}
+                        {/* Right Column: Asset Details Area */}
                         <div className="lg:col-span-7 flex flex-col bg-[#020202]">
                             <ScrollArea className="flex-1">
                                 <div className="p-12 lg:p-20 space-y-16">
@@ -187,10 +187,10 @@ const StorePage: React.FC = () => {
                                                 <p className="text-zinc-100 font-bold text-lg tabular-nums">{selectedBook.publicationDate}</p>
                                             </div>
                                             <div className="p-8 rounded-2xl bg-zinc-900/40 border border-zinc-800/50 transition-all hover:bg-zinc-900/60 group">
-                                                <p className="text-[9px] font-black uppercase tracking-[0.3em] text-zinc-600 mb-4 group-hover:text-zinc-400 transition-colors">Processing Quality</p>
+                                                <p className="text-[9px] font-black uppercase tracking-[0.3em] text-zinc-600 mb-4 group-hover:text-zinc-400 transition-colors">Quality Standard</p>
                                                 <p className="text-emerald-400 font-black text-xs uppercase tracking-[0.2em] flex items-center gap-2">
                                                     <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
-                                                    Neural Optimized
+                                                    Professional Edition
                                                 </p>
                                             </div>
                                         </div>

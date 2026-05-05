@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { EBook } from '../types';
 import { useAppContext } from '../contexts/AppContext';
-import { IconShoppingCart, IconBook, IconArrowUpRight } from '../constants'; 
+import { IconShoppingCart, IconBook, IconArrowUpRight, IconDownload } from '../constants'; 
 import * as ReactRouterDOM from 'react-router-dom';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
@@ -13,9 +13,10 @@ const { useNavigate } = ReactRouterDOM as any;
 interface BookCardProps {
   book: EBook;
   onViewDetails?: (bookId: string) => void;
+  isPurchased?: boolean;
 }
 
-const BookCard: React.FC<BookCardProps> = ({ book, onViewDetails }) => {
+const BookCard: React.FC<BookCardProps> = ({ book, onViewDetails, isPurchased }) => {
   const { addToCart } = useAppContext();
   const navigate = useNavigate();
 
@@ -23,13 +24,20 @@ const BookCard: React.FC<BookCardProps> = ({ book, onViewDetails }) => {
 
   const handleAction = (e: React.MouseEvent) => {
     e.stopPropagation(); 
-    if (isFree) navigate(`/read/${book.id}`);
-    else addToCart(book);
+    if (isPurchased) {
+        alert("Preparing secure download link...");
+        return;
+    }
+    if (isFree) {
+        alert("Ebook added to your library.");
+    } else {
+        addToCart(book);
+    }
   };
   
   const handleCardClick = () => {
     if (onViewDetails) onViewDetails(book.id);
-    else navigate(`/read/${book.id}`);
+    // Removed direct navigate to reader
   };
 
   return (
@@ -75,16 +83,28 @@ const BookCard: React.FC<BookCardProps> = ({ book, onViewDetails }) => {
 
             <div className="mt-auto pt-2 flex items-center justify-between border-t border-zinc-800/50">
                 <span className="text-sm font-bold text-zinc-100">
-                    {isFree ? 'Free' : `$${(book.price / 100).toFixed(2)}`}
+                    {isPurchased ? 'Owned' : (isFree ? 'Free' : `$${(book.price / 100).toFixed(2)}`)}
                 </span>
                 
                 <Button 
                     size="sm"
-                    variant="ghost"
+                    variant={isPurchased ? "default" : "ghost"}
                     onClick={handleAction}
-                    className="h-8 px-3 rounded-md text-[10px] font-bold uppercase tracking-wider text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
+                    className={cn(
+                        "h-8 px-3 rounded-md text-[10px] font-bold uppercase tracking-wider",
+                        isPurchased 
+                            ? "bg-zinc-100 text-zinc-950 hover:bg-white"
+                            : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
+                    )}
                 >
-                    {isFree ? 'Read' : 'Add to Cart'}
+                    {isPurchased ? (
+                        <>
+                            <IconDownload className="w-3 h-3 mr-1.5" />
+                            Download
+                        </>
+                    ) : (
+                        isFree ? 'Get Free' : 'Add to Cart'
+                    )}
                 </Button>
             </div>
         </div>

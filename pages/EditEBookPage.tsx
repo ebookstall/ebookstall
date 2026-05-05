@@ -1,12 +1,9 @@
-
 import React, { useState, useEffect, FormEvent } from 'react';
 import * as ReactRouterDOM from 'react-router-dom';
 import { useAppContext } from '../contexts/AppContext';
-import { EBook, GeneratedImage, UserType } from '../types';
-import AIPricingOptimizer from '../components/AI/AIPricingOptimizer';
-import AICoverGenerator from '../components/AI/AICoverGenerator';
+import { EBook, UserType } from '../types';
 import Spinner from '../components/Spinner';
-import { IconBook, BORDER_CLASS, IconSparkles, IconUpload, IconWallet, IconRocket, IconArrowLeft, IconCheck } from '../constants';
+import { IconBook, IconUpload, IconWallet, IconRocket, IconArrowLeft, IconCheck, IconSparkles } from '../constants';
 
 const { useParams, useNavigate } = ReactRouterDOM as any;
 
@@ -28,7 +25,6 @@ const EditEBookPage: React.FC = () => {
   const [price, setPrice] = useState('');
   const [monetizationType, setMonetizationType] = useState<'paid' | 'free'>('paid');
   const [coverImageUrl, setCoverImageUrl] = useState('');
-  const [aiGeneratedCoverData, setAiGeneratedCoverData] = useState<GeneratedImage | null>(null);
   
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -61,17 +57,6 @@ const EditEBookPage: React.FC = () => {
     setIsLoading(false);
   }, [bookId, allBooks, navigate, currentUser, userType]);
 
-  const handlePriceSuggested = (suggestedPrice: string) => {
-    if (monetizationType === 'paid') {
-        setPrice(suggestedPrice);
-    }
-  };
-
-  const handleCoverGenerated = (imageData: GeneratedImage) => {
-    setAiGeneratedCoverData(imageData);
-    setCoverImageUrl(`data:image/jpeg;base64,${imageData.imageBytes}`); 
-  };
-
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setFormError(null);
@@ -97,10 +82,6 @@ const EditEBookPage: React.FC = () => {
 
     setIsSaving(true);
     
-    const finalCoverImageUrl = aiGeneratedCoverData 
-      ? `data:image/jpeg;base64,${aiGeneratedCoverData.imageBytes}`
-      : coverImageUrl;
-
     const updatedBookData: EBook = {
       ...bookToEdit,
       title,
@@ -108,7 +89,7 @@ const EditEBookPage: React.FC = () => {
       description,
       genre,
       price: finalPrice,
-      coverImageUrl: finalCoverImageUrl,
+      coverImageUrl: coverImageUrl,
       publicationDate: bookToEdit.publicationDate, 
     };
 
@@ -142,8 +123,6 @@ const EditEBookPage: React.FC = () => {
   }
   
   if (!bookToEdit) return null;
-
-  const bookDetailsForAI = { title, genre, description };
 
   return (
     <div className="min-h-screen bg-[#0b0b0b] pt-24 pb-20 px-4 md:px-8 font-sans">
@@ -258,7 +237,6 @@ const EditEBookPage: React.FC = () => {
                                 placeholder="499"
                             />
                         </div>
-                        <AIPricingOptimizer bookDetails={bookDetailsForAI} onPriceSuggested={handlePriceSuggested} />
                     </div>
                  )}
             </div>
@@ -284,23 +262,14 @@ const EditEBookPage: React.FC = () => {
                             <input 
                                 type="url"
                                 id="manualCover" 
-                                value={aiGeneratedCoverData ? '' : coverImageUrl}
+                                value={coverImageUrl}
                                 onChange={e => {
                                     setCoverImageUrl(e.target.value);
-                                    setAiGeneratedCoverData(null);
                                 }}
                                 className={commonInputClasses}
                                 placeholder="https://..."
                             />
                          </div>
-                     </div>
-                     
-                     <div className="w-full md:w-2/3">
-                         <AICoverGenerator 
-                            onCoverGenerated={handleCoverGenerated}
-                            currentTitle={title}
-                            currentAuthor={author}
-                        />
                      </div>
                 </div>
             </div>
@@ -330,3 +299,4 @@ const EditEBookPage: React.FC = () => {
 };
 
 export default EditEBookPage;
+

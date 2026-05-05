@@ -3,7 +3,7 @@ import { useAppContext } from '../contexts/AppContext';
 import { 
     IconShoppingCart, IconTrash, IconRazorpay, IconRocket, 
     IconStore, IconCreditCard, IconArrowRight, IconShieldCheck,
-    IconChevronLeft, IconSparkles
+    IconChevronLeft
 } from '../constants';
 import * as ReactRouterDOM from 'react-router-dom';
 import { razorpayService } from '../services/razorpayService';
@@ -46,7 +46,6 @@ const CheckoutPage: React.FC = () => {
 
         setIsProcessing(true);
 
-        // --- HELPER TO OPEN RAZORPAY MODAL ---
         const openRazorpayModal = (orderData: any, isDemo: boolean = false) => {
             const options = {
                 key: RAZORPAY_KEY_ID,
@@ -54,13 +53,13 @@ const CheckoutPage: React.FC = () => {
                 currency: orderData.currency || "INR",
                 name: "EbookStudio",
                 description: isDemo 
-                    ? `[DEMO MODE] Acquisition of ${cart.length} Publications`
-                    : `Acquisition of ${cart.length} High-Fidelity Publications`,
+                    ? `[DEMO MODE] Purchase of ${cart.length} Ebooks`
+                    : `Purchase of ${cart.length} Professional Ebooks`,
                 image: "https://ebookstudio.vercel.app/logo.png",
                 order_id: orderData.id,
                 handler: async function (response: any) {
                     if (isDemo) {
-                        alert("Demo Payment Successful! In a real scenario, this would verify the payment and finalize the order.");
+                        alert("Demo Payment Successful!");
                         await finalizePurchase([...cart]);
                         clearCart();
                         navigate('/dashboard');
@@ -108,14 +107,11 @@ const CheckoutPage: React.FC = () => {
 
         } catch (error: any) {
             console.error("Payment Error", error);
-            
-            // Fallback for Local Development / Missing API
             if (window.location.hostname === 'localhost') {
-                console.warn("API Error detected on localhost. Falling back to Razorpay Demo Mode for UI verification.");
                 openRazorpayModal({
                     amount: Math.round(total * 100),
                     currency: "INR",
-                    id: "" // Razorpay opens in standard mode without order_id
+                    id: "" 
                 }, true);
             } else {
                 alert("Payment initialization failed: " + (error.message || "Unknown error"));
@@ -141,14 +137,14 @@ const CheckoutPage: React.FC = () => {
                     <div className="space-y-4">
                         <h1 className="text-zinc-100 text-5xl font-bold tracking-tighter">Cart is empty.</h1>
                         <p className="text-zinc-500 text-sm font-medium leading-relaxed max-w-xs mx-auto">
-                            Your acquisition manifest is currently clear. Select premium assets from our secure marketplace.
+                            Your cart is currently empty. Explore our professional ebook collection.
                         </p>
                     </div>
                     <Button 
                         onClick={() => navigate('/store')}
                         className="h-14 px-12 rounded-xl bg-zinc-100 text-zinc-950 hover:bg-zinc-200 text-[10px] font-black uppercase tracking-[0.3em] transition-all shadow-2xl active:scale-95"
                     >
-                        Browse Library
+                        Browse Store
                     </Button>
                 </motion.div>
             </div>
@@ -157,7 +153,6 @@ const CheckoutPage: React.FC = () => {
 
     return (
         <div className="min-h-screen bg-zinc-950 pt-32 pb-48 relative overflow-hidden selection:bg-zinc-100/10">
-            {/* Cinematic Background Elements */}
             <div className="absolute inset-0 bg-dot-matrix opacity-[0.03]" />
             <div className="absolute top-0 left-1/4 w-[1000px] h-[1000px] bg-zinc-100/[0.015] rounded-full blur-[150px] pointer-events-none" />
             <div className="absolute bottom-0 right-1/4 w-[800px] h-[800px] bg-zinc-100/[0.01] rounded-full blur-[120px] pointer-events-none" />
@@ -174,31 +169,27 @@ const CheckoutPage: React.FC = () => {
                             className="flex items-center gap-3 text-zinc-600 hover:text-zinc-100 transition-all text-[9px] font-black uppercase tracking-[0.4em] group"
                         >
                             <IconChevronLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" /> 
-                            Back to Library
+                            Back to Store
                         </button>
                         <h1 className="text-zinc-100 text-6xl md:text-8xl font-black tracking-tighter leading-[0.8] animate-in fade-in slide-in-from-left duration-700">
-                            Acquisition <br />
-                            <span className="text-zinc-500">Manifest.</span>
+                            Secure <br />
+                            <span className="text-zinc-500">Checkout.</span>
                         </h1>
                     </div>
                     
                     <div className="hidden lg:flex flex-col items-end gap-3 text-right">
                         <div className="flex items-center gap-2 px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-md">
                             <IconShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-                            <span className="text-[9px] font-black uppercase tracking-[0.2em] text-zinc-400">Encrypted Terminal</span>
+                            <span className="text-[9px] font-black uppercase tracking-[0.2em] text-zinc-400">Secure Payment</span>
                         </div>
-                        <p className="text-[10px] font-bold text-zinc-700 uppercase tracking-widest max-w-[200px]">
-                            Session ID: {Math.random().toString(36).substring(7).toUpperCase()}
-                        </p>
                     </div>
                 </motion.header>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-                    {/* --- MANIFEST LIST --- */}
                     <div className="lg:col-span-7 space-y-6">
                         <div className="flex items-center justify-between mb-8 pb-4 border-b border-zinc-900">
                             <div className="flex items-center gap-3">
-                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-500">Inventory Split</span>
+                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-500">Order Items</span>
                                 <div className="px-2 py-0.5 bg-zinc-900 border border-zinc-800 rounded text-[9px] font-black text-zinc-100">{cart.length}</div>
                             </div>
                         </div>
@@ -212,7 +203,6 @@ const CheckoutPage: React.FC = () => {
                         </div>
                     </div>
 
-                    {/* --- FINALIZATION SUMMARY --- */}
                     <motion.div 
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -220,24 +210,23 @@ const CheckoutPage: React.FC = () => {
                         className="lg:col-span-5 lg:sticky lg:top-32"
                     >
                         <div className="bg-zinc-900/40 backdrop-blur-3xl border border-zinc-800/50 p-10 lg:p-14 rounded-3xl shadow-[0_50px_100px_rgba(0,0,0,0.6)] space-y-12 relative overflow-hidden group">
-                            {/* Animated Border Accent */}
                             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-zinc-100/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                             
                             <header className="space-y-2">
-                                <h3 className="text-zinc-100 text-2xl font-black tracking-tight">Financial Summary</h3>
-                                <p className="text-zinc-600 text-[10px] font-bold uppercase tracking-[0.2em]">Transaction Ledger Overview</p>
+                                <h3 className="text-zinc-100 text-2xl font-black tracking-tight">Order Summary</h3>
+                                <p className="text-zinc-600 text-[10px] font-bold uppercase tracking-[0.2em]">Transaction Details</p>
                             </header>
                             
                             <div className="space-y-8">
                                 <div className="space-y-4">
                                     <div className="flex justify-between items-center group/row">
-                                        <span className="text-zinc-600 text-[10px] font-bold uppercase tracking-[0.2em] group-hover/row:text-zinc-400 transition-colors">Gross Subtotal</span>
+                                        <span className="text-zinc-600 text-[10px] font-bold uppercase tracking-[0.2em] group-hover/row:text-zinc-400 transition-colors">Subtotal</span>
                                         <span className="text-zinc-400 font-bold text-lg tracking-tight group-hover/row:text-zinc-100 transition-colors">${subtotal.toFixed(2)}</span>
                                     </div>
                                     <div className="flex justify-between items-center group/row">
                                         <div className="flex flex-col gap-1">
-                                            <span className="text-zinc-600 text-[10px] font-bold uppercase tracking-[0.2em] group-hover/row:text-zinc-400 transition-colors">Marketplace Tax</span>
-                                            <span className="text-[8px] font-bold text-zinc-700 uppercase tracking-widest leading-none">18% Statutory GST</span>
+                                            <span className="text-zinc-600 text-[10px] font-bold uppercase tracking-[0.2em] group-hover/row:text-zinc-400 transition-colors">Taxes</span>
+                                            <span className="text-[8px] font-bold text-zinc-700 uppercase tracking-widest leading-none">18% GST</span>
                                         </div>
                                         <span className="text-zinc-400 font-bold text-lg tracking-tight group-hover/row:text-zinc-100 transition-colors">${tax.toFixed(2)}</span>
                                     </div>
@@ -247,7 +236,7 @@ const CheckoutPage: React.FC = () => {
                                 
                                 <div className="flex justify-between items-end py-2">
                                     <div className="space-y-1">
-                                        <span className="text-zinc-500 text-[10px] font-black uppercase tracking-[0.3em]">Final Valuation</span>
+                                        <span className="text-zinc-500 text-[10px] font-black uppercase tracking-[0.3em]">Total Amount</span>
                                         <div className="flex items-center gap-2">
                                             <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)] animate-pulse" />
                                             <span className="text-[9px] font-black text-emerald-500 uppercase tracking-widest">Quote Confirmed</span>
@@ -277,7 +266,7 @@ const CheckoutPage: React.FC = () => {
                                         </div>
                                     ) : (
                                         <>
-                                            <span className="text-[11px] font-black uppercase tracking-[0.3em]">Authorize Transaction</span>
+                                            <span className="text-[11px] font-black uppercase tracking-[0.3em]">Complete Purchase</span>
                                             <IconArrowRight className="w-5 h-5 transition-transform group-hover/btn:translate-x-1" />
                                         </>
                                     )}
@@ -291,10 +280,6 @@ const CheckoutPage: React.FC = () => {
                                         <span className="text-[8px] font-black uppercase tracking-widest text-zinc-100">PCI-DSS Level 1</span>
                                     </div>
                                 </div>
-                            </div>
-
-                            <div className="pt-8 text-center border-t border-zinc-800/30">
-                                <p className="text-[8px] font-black uppercase tracking-[0.5em] text-zinc-800">Quantum Encrypted Checkout v4.2</p>
                             </div>
                         </div>
                     </motion.div>

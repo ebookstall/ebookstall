@@ -16,14 +16,6 @@ export default defineConfig({
     sourcemap: true,
   },
   server: {
-    port: 3000,
     host: true,
-    proxy: {
-      '/api': {
-        target: 'http://localhost:3005',
-        changeOrigin: true,
-        rewrite: (path) => path,
-      },
-    },
   },
 });

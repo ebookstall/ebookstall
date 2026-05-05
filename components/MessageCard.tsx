@@ -56,12 +56,24 @@ export const MessageCard: React.FC<{ card: PageCard }> = ({ card }) => {
       </div>
 
       {/* ── Summary ── */}
-      <div className="px-4 pt-2.5 pb-3">
+      <div className="px-4 pt-2.5 pb-2">
         <p className="text-[11px] text-zinc-500 leading-relaxed">{card.summary}</p>
         <div className="mt-1 text-[9px] font-bold text-zinc-700 uppercase tracking-widest">
           ~{card.estimatedWords} words
         </div>
       </div>
+
+      {/* ── Insight Hook ── */}
+      {card.insight_hook && (
+        <div className="px-4 pb-3">
+          <div className="bg-zinc-950/50 border border-zinc-800/50 rounded-lg p-2.5 flex gap-2">
+             <IconSparkles className="w-3 h-3 text-zinc-600 shrink-0 mt-0.5" />
+             <p className="text-[10px] text-zinc-400 italic leading-relaxed">
+               {card.insight_hook}
+             </p>
+          </div>
+        </div>
+      )}
 
       {/* ── Status body ── */}
       {isGenerating && (
