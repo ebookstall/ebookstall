@@ -3,13 +3,11 @@ import { EBook, UserType } from '../../types';
 import { IconUpload, IconWallet, IconRocket, IconCheck, IconX } from '../../constants';
 import { useAppContext } from '../../contexts/AppContext';
 import { cn } from '../../lib/utils';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface BookUploadFormProps {
   onBookUploaded: (book: EBook) => void; 
 }
-
-const inputBaseClasses = `w-full bg-zinc-950 border border-border rounded-lg p-4 text-zinc-100 placeholder-zinc-700 text-sm focus:outline-none focus:ring-1 focus:ring-zinc-700 transition-all font-sans`;
-const labelClasses = `block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-2 ml-1`;
 
 const BookUploadForm: React.FC<BookUploadFormProps> = ({ onBookUploaded }) => {
   const { currentUser, userType } = useAppContext();
@@ -37,15 +35,15 @@ const BookUploadForm: React.FC<BookUploadFormProps> = ({ onBookUploaded }) => {
     e.preventDefault();
     setFormError(null);
     
-    if (!title || !author || !description || !genre) {
-        setFormError("Missing required fields.");
+    if (!title || !author || !description || !genre || !file) {
+        setFormError("All fields and a PDF file are required.");
         return;
     }
 
     let finalPrice = 0;
     if (monetizationType === 'paid') {
         if (!price || isNaN(parseFloat(price)) || parseFloat(price) <= 0) {
-            setFormError("Invalid Price.");
+            setFormError("Please enter a valid listing price.");
             return;
         }
         finalPrice = parseFloat(price);
@@ -56,146 +54,215 @@ const BookUploadForm: React.FC<BookUploadFormProps> = ({ onBookUploaded }) => {
     const currentSellerId = (currentUser && userType === UserType.SELLER) ? currentUser.id : 'unknown_seller_id';
 
     let pdfDataUrl = undefined;
-    if (file) {
-        try {
-            pdfDataUrl = await new Promise<string>((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = () => resolve(reader.result as string);
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
-            });
-        } catch (err) {
-            setFormError("Failed to process file.");
-            setIsProcessingFile(false);
-            return;
-        }
+    try {
+        pdfDataUrl = await new Promise<string>((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result as string);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    } catch (err) {
+        setFormError("Failed to process the PDF document. Please try again.");
+        setIsProcessingFile(false);
+        return;
     }
 
-    const placeholderPages = !pdfDataUrl ? [
-        { id: '1', title: 'Chapter 1', pageNumber: 1, content: `Welcome to ${title}.\n\nPlaceholder content.` }
-    ] : [];
+    // Give a small delay to simulate cloud processing for a premium feel
+    await new Promise(r => setTimeout(r, 1200));
 
     const newBook: EBook = {
-      id: `book-${Date.now()}-${Math.random().toString(36).substring(2,7)}`,
+      id: `asset-${Date.now()}-${Math.random().toString(36).substring(2,7)}`,
       title,
       author,
       description,
       genre,
       price: finalPrice,
-      coverImageUrl: coverImageUrl || `https://picsum.photos/seed/${encodeURIComponent(title)}/400/600`,
+      coverImageUrl: coverImageUrl || `https://picsum.photos/seed/${encodeURIComponent(title)}/800/1200`,
       sellerId: currentSellerId, 
       publicationDate: new Date().toISOString().split('T')[0],
-      pages: placeholderPages,
       pdfUrl: pdfDataUrl 
     };
 
     onBookUploaded(newBook);
     
+    // Reset
     setTitle(''); setAuthor(''); setDescription(''); setGenre(''); setPrice(''); setCoverImageUrl(''); setFile(null);
     setIsProcessingFile(false);
   };
 
   return (
-    <div className="bg-zinc-900 border border-border rounded-xl p-8 lg:p-12 shadow-2xl relative overflow-hidden animate-fade-in">
+    <div className="glass-panel rounded-3xl p-8 lg:p-14 relative overflow-hidden accent-glow">
+      {/* Decorative ambient background */}
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500/0 via-emerald-500/50 to-emerald-500/0" />
+      <div className="absolute -top-40 -right-40 w-80 h-80 bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none" />
       
-      <header className="mb-10 pb-6 border-b border-border">
-          <h2 className="text-2xl font-bold text-zinc-100 tracking-tight">Upload Publication</h2>
-          <p className="text-zinc-500 text-sm mt-1">Upload a PDF document or initialize a new digital asset.</p>
+      <header className="mb-12 pb-8 border-b border-white/5 relative z-10 flex items-center justify-between">
+          <div>
+            <div className="flex items-center gap-3 mb-2">
+                <div className="w-8 h-8 rounded-full bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
+                    <IconUpload className="w-4 h-4 text-emerald-400" />
+                </div>
+                <h2 className="text-3xl font-black text-zinc-100 tracking-tighter">Initialize Asset</h2>
+            </div>
+            <p className="text-zinc-500 text-sm font-medium ml-11">Prepare your digital publication for global distribution.</p>
+          </div>
       </header>
           
-      {formError && (
-        <div className="p-4 mb-8 text-red-400 bg-red-900/10 border border-red-500/20 text-xs font-bold rounded-lg flex items-center gap-3">
-           <IconX className="w-4 h-4 text-red-500" />
-           {formError}
-        </div>
-      )}
+      <AnimatePresence>
+        {formError && (
+            <motion.div 
+              initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
+              className="p-5 mb-10 text-red-400 bg-red-950/30 border border-red-500/20 text-xs font-bold rounded-xl flex items-center gap-4 backdrop-blur-sm"
+            >
+               <div className="w-8 h-8 rounded-full bg-red-500/10 flex items-center justify-center">
+                 <IconX className="w-4 h-4 text-red-500" />
+               </div>
+               {formError}
+            </motion.div>
+        )}
+      </AnimatePresence>
 
-      {/* PDF Upload Zone */}
-      <div className={cn(
-        "relative h-40 border border-dashed transition-all duration-300 mb-10 flex flex-col items-center justify-center gap-4 group rounded-xl",
-        "bg-zinc-950 border-border hover:border-zinc-700"
-      )}>
-        <label htmlFor="ebookFile" className="flex flex-col items-center justify-center cursor-pointer w-full h-full p-6">
-            <div className="w-10 h-10 bg-zinc-900 border border-border flex items-center justify-center mb-3 group-hover:scale-110 transition-transform rounded-full shadow-lg">
-                <IconUpload className="w-4 h-4 text-zinc-100"/>
-            </div>
-            <span className="text-xs font-bold text-zinc-300 mb-1">
-                {file ? file.name : "Select PDF Document"}
-            </span>
-            <span className="text-[10px] text-zinc-600 font-bold uppercase tracking-wider">
-                {file ? "Change Selection" : "Drag and drop or click to browse"}
-            </span>
-            <input type="file" id="ebookFile" accept="application/pdf" onChange={handleFileChange} className="hidden" />
-        </label>
-      </div>
+      <form onSubmit={handleSubmit} className="space-y-12 relative z-10">
+          
+          {/* File Upload Dropzone */}
+          <div className="space-y-4">
+              <label className="premium-label">Primary Document (PDF)</label>
+              <div className={cn(
+                "relative h-56 border-2 border-dashed transition-all duration-500 flex flex-col items-center justify-center gap-4 group rounded-2xl overflow-hidden",
+                file ? "border-emerald-500/50 bg-emerald-500/5" : "bg-zinc-950/40 border-zinc-800 hover:border-emerald-500/30 hover:bg-zinc-900/60"
+              )}>
+                <label htmlFor="ebookFile" className="flex flex-col items-center justify-center cursor-pointer w-full h-full p-8 z-10 relative">
+                    <motion.div 
+                        whileHover={{ scale: 1.1, rotate: 5 }}
+                        whileTap={{ scale: 0.95 }}
+                        className={cn(
+                            "w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-2xl transition-all duration-500",
+                            file ? "bg-emerald-500/20 border border-emerald-500/30 text-emerald-400" : "bg-zinc-900 border border-zinc-800 text-zinc-400 group-hover:text-zinc-100"
+                        )}
+                    >
+                        {file ? <IconCheck className="w-7 h-7" /> : <IconUpload className="w-7 h-7"/>}
+                    </motion.div>
+                    
+                    <span className={cn(
+                        "text-lg font-black tracking-tight mb-2 transition-colors",
+                        file ? "text-emerald-400" : "text-zinc-300"
+                    )}>
+                        {file ? file.name : "Drop PDF Document Here"}
+                    </span>
+                    <span className="text-xs text-zinc-500 font-bold uppercase tracking-[0.2em]">
+                        {file ? `${(file.size / 1024 / 1024).toFixed(2)} MB • Click to replace` : "Or click to browse files"}
+                    </span>
+                    <input type="file" id="ebookFile" accept="application/pdf" onChange={handleFileChange} className="hidden" />
+                </label>
+                
+                {/* Ambient glow in dropzone */}
+                {file && <div className="absolute inset-0 bg-gradient-to-t from-emerald-500/10 to-transparent pointer-events-none" />}
+              </div>
+          </div>
 
-      <form onSubmit={handleSubmit} className="space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
              <div className="space-y-2">
-                <label htmlFor="title" className={labelClasses}>Document Title</label>
-                <input type="text" id="title" value={title} onChange={e => setTitle(e.target.value)} required className={inputBaseClasses} placeholder="Enter publication title..."/>
+                <label htmlFor="title" className="premium-label">Asset Title</label>
+                <input type="text" id="title" value={title} onChange={e => setTitle(e.target.value)} required className="premium-input" placeholder="e.g. Modern Web Architecture"/>
              </div>
              <div className="space-y-2">
-                <label htmlFor="author" className={labelClasses}>Primary Author</label>
-                <input type="text" id="author" value={author} onChange={e => setAuthor(e.target.value)} required className={inputBaseClasses} placeholder="Enter author name..."/>
+                <label htmlFor="author" className="premium-label">Primary Author</label>
+                <input type="text" id="author" value={author} onChange={e => setAuthor(e.target.value)} required className="premium-input" placeholder="e.g. @yourusername"/>
              </div>
           </div>
 
           <div className="space-y-2">
-             <label htmlFor="description" className={labelClasses}>Executive Summary</label>
-             <textarea id="description" value={description} onChange={e => setDescription(e.target.value)} rows={4} required className={cn(inputBaseClasses, "min-h-[120px] resize-none")} placeholder="Provide a brief summary of the content..."/>
+             <div className="flex items-center justify-between mb-2">
+                 <label htmlFor="description" className="premium-label !mb-0">Executive Summary</label>
+                 <span className="text-[9px] font-black text-zinc-600 uppercase tracking-widest">{description.length}/500</span>
+             </div>
+             <textarea id="description" value={description} onChange={e => setDescription(e.target.value)} rows={4} required className="premium-input min-h-[140px] resize-none leading-relaxed" placeholder="Provide a compelling summary that converts readers..."/>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
              <div className="space-y-2">
-                <label htmlFor="genre" className={labelClasses}>Classification</label>
-                <input type="text" id="genre" value={genre} onChange={e => setGenre(e.target.value)} required className={inputBaseClasses} placeholder="e.g. Technical, Research, Fiction..."/>
+                <label htmlFor="genre" className="premium-label">Classification</label>
+                <input type="text" id="genre" value={genre} onChange={e => setGenre(e.target.value)} required className="premium-input" placeholder="e.g. Technology, Fiction..."/>
              </div>
              
              <div className="space-y-2">
-                <label className={labelClasses}>Monetization</label>
+                <label className="premium-label">Revenue Model</label>
                 <div className="grid grid-cols-2 gap-4">
                     <button type="button" onClick={() => setMonetizationType('paid')} className={cn(
-                        "p-3 border rounded-lg transition-all flex items-center justify-center gap-3",
-                        monetizationType === 'paid' ? 'bg-zinc-100 text-zinc-950 border-zinc-100' : 'bg-zinc-950 text-zinc-500 border-border hover:border-zinc-800'
+                        "h-[52px] rounded-xl transition-all flex items-center justify-center gap-3 border shadow-sm",
+                        monetizationType === 'paid' 
+                            ? 'bg-zinc-100 text-zinc-950 border-zinc-100 font-black' 
+                            : 'bg-zinc-950/50 text-zinc-500 border-zinc-800 hover:border-zinc-600 font-bold'
                     )}>
-                        <IconWallet className="w-3.5 h-3.5"/>
-                        <span className="text-[10px] font-bold uppercase tracking-widest">Paid</span>
+                        <IconWallet className="w-4 h-4"/>
+                        <span className="text-xs uppercase tracking-widest">Premium</span>
                     </button>
                     <button type="button" onClick={() => setMonetizationType('free')} className={cn(
-                        "p-3 border rounded-lg transition-all flex items-center justify-center gap-3",
-                        monetizationType === 'free' ? 'bg-zinc-100 text-zinc-950 border-zinc-100' : 'bg-zinc-950 text-zinc-500 border-border hover:border-zinc-800'
+                        "h-[52px] rounded-xl transition-all flex items-center justify-center gap-3 border shadow-sm",
+                        monetizationType === 'free' 
+                            ? 'bg-zinc-100 text-zinc-950 border-zinc-100 font-black' 
+                            : 'bg-zinc-950/50 text-zinc-500 border-zinc-800 hover:border-zinc-600 font-bold'
                     )}>
-                        <IconRocket className="w-3.5 h-3.5"/>
-                        <span className="text-[10px] font-bold uppercase tracking-widest">Free</span>
+                        <IconRocket className="w-4 h-4"/>
+                        <span className="text-xs uppercase tracking-widest">Free</span>
                     </button>
                 </div>
              </div>
           </div>
 
-          {monetizationType === 'paid' && (
-              <div className="animate-fade-in space-y-6 bg-zinc-950/50 p-6 rounded-xl border border-border">
-                  <div className="space-y-2">
-                    <label htmlFor="price" className={labelClasses}>List Price ($)</label>
-                    <input type="number" id="price" value={price} onChange={e => setPrice(e.target.value)} className={inputBaseClasses} placeholder="9.99"/>
-                  </div>
-              </div>
-          )}
+          <AnimatePresence>
+              {monetizationType === 'paid' && (
+                  <motion.div 
+                    initial={{ opacity: 0, height: 0 }} 
+                    animate={{ opacity: 1, height: 'auto' }} 
+                    exit={{ opacity: 0, height: 0 }}
+                    className="overflow-hidden"
+                  >
+                      <div className="bg-zinc-950/60 p-8 rounded-2xl border border-zinc-800/50 shadow-inner">
+                          <label htmlFor="price" className="premium-label text-emerald-500 mb-4">Listing Price (USD)</label>
+                          <div className="relative">
+                              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 font-black">$</span>
+                              <input type="number" id="price" value={price} onChange={e => setPrice(e.target.value)} className="premium-input pl-10 text-xl font-bold text-emerald-400 placeholder:text-zinc-700" placeholder="0.00" step="0.01"/>
+                          </div>
+                          <p className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest mt-4">You keep 70% of every transaction.</p>
+                      </div>
+                  </motion.div>
+              )}
+          </AnimatePresence>
           
-          <div className="p-6 bg-zinc-950/50 border border-border rounded-xl space-y-6">
-                <div className="space-y-2">
-                    <label className={labelClasses}>Cover Image URL (Required)</label>
-                    <input type="url" value={coverImageUrl} onChange={e => setCoverImageUrl(e.target.value)} required className={inputBaseClasses} placeholder="https://image-source.com/cover.jpg"/>
-                </div>
+          <div className="space-y-2">
+              <label className="premium-label">Cover Artwork URL</label>
+              <div className="flex gap-4">
+                  <input type="url" value={coverImageUrl} onChange={e => setCoverImageUrl(e.target.value)} required className="premium-input flex-1" placeholder="https://source.unsplash.com/random/800x1200"/>
+                  {coverImageUrl && (
+                      <div className="w-14 h-14 rounded-lg overflow-hidden border border-zinc-800 shrink-0">
+                          <img src={coverImageUrl} alt="Preview" className="w-full h-full object-cover" />
+                      </div>
+                  )}
+              </div>
           </div>
 
-          <div className="pt-4 flex justify-end">
-              <button type="submit" disabled={isProcessingFile}
-                      className="px-10 h-12 bg-zinc-100 text-zinc-950 font-bold hover:bg-zinc-200 transition-all text-[10px] font-black uppercase tracking-[0.2em] flex items-center justify-center gap-3 disabled:opacity-50 rounded-md shadow-xl active:scale-95">
+          <div className="pt-8 border-t border-white/5 flex justify-end">
+              <button 
+                type="submit" 
+                disabled={isProcessingFile}
+                className={cn(
+                    "px-12 h-14 rounded-xl transition-all flex items-center justify-center gap-4 text-xs font-black uppercase tracking-[0.2em] shadow-xl",
+                    isProcessingFile 
+                        ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 cursor-wait" 
+                        : "bg-emerald-500 text-zinc-950 hover:bg-emerald-400 hover:shadow-[0_0_30px_rgba(16,185,129,0.3)] hover:-translate-y-1"
+                )}
+              >
                 {isProcessingFile ? (
-                    <>Synchronizing...</>
+                    <>
+                        <div className="w-4 h-4 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin" />
+                        Encrypting & Publishing...
+                    </>
                 ) : (
-                    <><IconUpload className="w-4 h-4" /> Publish Document</>
+                    <>
+                        Initialize Distribution
+                        <IconArrowRight className="w-4 h-4" />
+                    </>
                 )}
               </button>
           </div>
@@ -203,5 +270,13 @@ const BookUploadForm: React.FC<BookUploadFormProps> = ({ onBookUploaded }) => {
     </div>
   );
 };
+
+// Add missing icon 
+const IconArrowRight = ({ className }: { className?: string }) => (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+    </svg>
+);
 
 export default BookUploadForm;

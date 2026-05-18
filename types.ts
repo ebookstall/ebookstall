@@ -17,6 +17,7 @@ export interface EBook {
     sellerId: string;
     isDraft?: boolean;
     content?: string;
+    pdfUrl?: string;
 }
 
 export interface CartItem extends EBook {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { IconTrash } from '../constants';
+import { IconTrash2 } from '../constants';
 import { EBook } from '../types';
 import { motion } from 'framer-motion';
 
@@ -33,7 +33,7 @@ const CheckoutItem: React.FC<CheckoutItemProps> = ({ item, onRemove }) => {
                             className="w-9 h-9 rounded-full bg-zinc-950 text-zinc-700 hover:text-red-400 hover:bg-red-400/5 transition-all flex items-center justify-center border border-zinc-900 hover:border-red-400/20 active:scale-90"
                             title="Remove Asset"
                         >
-                            <IconTrash className="w-4 h-4" />
+                            <IconTrash2 className="w-4 h-4" />
                         </button>
                     </div>
                     <div className="flex items-center justify-between mt-auto">

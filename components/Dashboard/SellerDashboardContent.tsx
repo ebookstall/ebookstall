@@ -42,24 +42,24 @@ const mockVisitors = [
 ];
 
 const StatCard = ({ label, value, badge, sub, icon: Icon }: any) => (
-    <div className="bg-zinc-900 border border-border p-6 rounded-xl relative group hover:border-zinc-700 transition-all">
-        <div className="flex justify-between items-start mb-4">
-            <p className="text-[11px] font-medium text-zinc-500">{label}</p>
+    <div className="glass-panel p-8 rounded-3xl relative overflow-hidden group">
+        <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 blur-[50px] rounded-full group-hover:bg-emerald-500/10 transition-colors" />
+        <div className="flex justify-between items-start mb-6 relative z-10">
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-zinc-500">{label}</p>
             {badge && (
-                <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-zinc-950 border border-border">
-                    <span className="text-[9px] font-bold text-zinc-400">{badge}</span>
+                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+                    <span className="text-[9px] font-black text-emerald-400 uppercase tracking-widest">{badge}</span>
                 </div>
             )}
         </div>
-        <div className="flex items-baseline gap-2 mb-4">
-            <h3 className="text-3xl font-bold tracking-tight text-zinc-100">{value}</h3>
+        <div className="flex items-baseline gap-2 mb-6 relative z-10">
+            <h3 className="text-4xl md:text-5xl font-black tracking-tighter text-zinc-100 group-hover:glow-text transition-all">{value}</h3>
         </div>
-        <div className="space-y-1">
-            <div className="flex items-center gap-1.5 text-zinc-500 group-hover:text-zinc-300 transition-colors">
-                <p className="text-[10px] font-medium">{sub}</p>
-                <Icon className="w-3 h-3" />
+        <div className="space-y-2 relative z-10">
+            <div className="flex items-center gap-2 text-zinc-400 group-hover:text-emerald-400 transition-colors">
+                <Icon className="w-4 h-4" />
+                <p className="text-[11px] font-bold uppercase tracking-widest">{sub}</p>
             </div>
-            <p className="text-[9px] text-zinc-600 font-medium">Visitors for the last 6 months</p>
         </div>
     </div>
 );
@@ -223,75 +223,76 @@ export const SellerDashboardContent: React.FC = () => {
                             </div>
 
                             {/* Chart Section */}
-                            <div className="bg-zinc-900 border border-border p-8 rounded-xl space-y-6">
-                                <div className="space-y-1">
-                                    <h4 className="text-base font-bold text-zinc-100">Total Visitors</h4>
-                                    <p className="text-[11px] font-medium text-zinc-500 text-zinc-500">Total for the last 3 months</p>
+                            <div className="glass-card p-10 rounded-3xl space-y-6 relative overflow-hidden">
+                                <div className="absolute inset-0 bg-gradient-to-b from-emerald-500/5 to-transparent pointer-events-none" />
+                                <div className="space-y-1 relative z-10">
+                                    <h4 className="text-xl font-black text-zinc-100 tracking-tight">Total Visitors</h4>
+                                    <p className="text-[11px] font-bold uppercase tracking-widest text-zinc-500">Total for the last 3 months</p>
                                 </div>
-                                <div className="h-[450px]">
+                                <div className="h-[450px] relative z-10">
                                     <AnalyticsChart className="w-full h-full" hideHeader={true} />
                                 </div>
                             </div>
 
                             {/* Activity Section */}
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                                <div className="bg-zinc-900 border border-border p-8 rounded-xl space-y-8">
+                                <div className="glass-card p-10 rounded-3xl space-y-8">
                                     <div className="flex items-center justify-between">
                                         <div className="space-y-1">
-                                            <h4 className="text-base font-bold text-zinc-100">Live Sales</h4>
-                                            <p className="text-xs text-zinc-500 font-medium">Global transaction record.</p>
+                                            <h4 className="text-xl font-black text-zinc-100 tracking-tight">Live Sales</h4>
+                                            <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Global transaction record.</p>
                                         </div>
-                                        <Button variant="outline" size="sm" className="h-8 px-4 border-zinc-800 text-[10px] font-bold uppercase tracking-widest text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800">
+                                        <Button variant="outline" size="sm" className="h-8 px-4 border-zinc-800 text-[10px] font-black uppercase tracking-widest text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/50 hover:bg-emerald-500/10">
                                             Review All
                                         </Button>
                                     </div>
                                     <div className="space-y-6">
                                         {mockVisitors.map(visitor => (
                                             <div key={visitor.id} className="flex items-center justify-between group">
-                                                <div className="flex items-center gap-4">
-                                                    <Avatar className="w-9 h-9 rounded-md border border-border bg-zinc-950 flex items-center justify-center">
-                                                        <AvatarFallback className="bg-transparent text-zinc-500 text-xs font-bold">{visitor.avatar}</AvatarFallback>
+                                                <div className="flex items-center gap-5">
+                                                    <Avatar className="w-10 h-10 rounded-xl border border-white/5 bg-zinc-900/50 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                                                        <AvatarFallback className="bg-transparent text-zinc-300 text-sm font-black">{visitor.avatar}</AvatarFallback>
                                                     </Avatar>
                                                     <div>
-                                                        <p className="text-xs font-bold text-zinc-200 group-hover:text-zinc-100 transition-colors">{visitor.name}</p>
-                                                        <p className="text-[10px] text-zinc-600 font-medium truncate max-w-[150px]">{visitor.email}</p>
+                                                        <p className="text-sm font-black text-zinc-200 group-hover:text-emerald-400 transition-colors">{visitor.name}</p>
+                                                        <p className="text-[10px] text-zinc-500 font-bold tracking-widest truncate max-w-[150px]">{visitor.email}</p>
                                                     </div>
                                                 </div>
                                                 <div className="text-right">
-                                                    <p className="text-xs font-bold text-zinc-100">+$12.50</p>
-                                                    <p className="text-[9px] text-zinc-700 font-bold uppercase tracking-widest">{visitor.time}</p>
+                                                    <p className="text-sm font-black text-zinc-100">+$12.50</p>
+                                                    <p className="text-[9px] text-zinc-600 font-black uppercase tracking-[0.2em]">{visitor.time}</p>
                                                 </div>
                                             </div>
                                         ))}
                                     </div>
                                 </div>
 
-                                <div className="bg-zinc-900 border border-border p-8 rounded-xl space-y-8">
+                                <div className="glass-card p-10 rounded-3xl space-y-8">
                                     <div className="flex items-center justify-between">
                                         <div className="space-y-1">
-                                            <h4 className="text-base font-bold text-zinc-100">Inventory</h4>
-                                            <p className="text-xs text-zinc-500 font-medium">Manage your digital publication catalog.</p>
+                                            <h4 className="text-xl font-black text-zinc-100 tracking-tight">Inventory</h4>
+                                            <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Manage digital publication catalog.</p>
                                         </div>
-                                        <Button variant="ghost" onClick={() => setActiveTab('books')} className="text-[10px] font-bold text-zinc-500 hover:text-zinc-100 flex items-center gap-2">
+                                        <Button variant="ghost" onClick={() => setActiveTab('books')} className="text-[10px] font-black text-emerald-500 hover:text-emerald-400 hover:bg-emerald-500/10 flex items-center gap-2">
                                             Full Catalog <IconArrowRight className="w-3 h-3" />
                                         </Button>
                                     </div>
                                     <div className="space-y-4">
                                         {myUploadedBooks.slice(0, 4).map(book => (
-                                            <div key={book.id} className="p-4 bg-zinc-950 border border-border rounded-lg flex items-center justify-between group hover:border-zinc-700 transition-all">
-                                                <div className="flex items-center gap-4">
-                                                    <img src={book.coverImageUrl} className="w-8 h-12 object-cover rounded border border-border" alt="" />
+                                            <div key={book.id} className="p-5 bg-zinc-950/40 border border-white/5 rounded-2xl flex items-center justify-between group hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all">
+                                                <div className="flex items-center gap-5">
+                                                    <img src={book.coverImageUrl} className="w-10 h-14 object-cover rounded-md shadow-lg group-hover:scale-105 transition-transform" alt="" />
                                                     <div>
-                                                        <p className="text-xs font-bold text-zinc-200">{book.title}</p>
-                                                        <p className="text-[10px] text-zinc-600 font-bold uppercase tracking-widest">{book.genre}</p>
+                                                        <p className="text-sm font-black text-zinc-200 group-hover:text-emerald-400 transition-colors">{book.title}</p>
+                                                        <p className="text-[9px] text-zinc-500 font-black uppercase tracking-[0.2em] mt-1">{book.genre}</p>
                                                     </div>
                                                 </div>
-                                                <p className="text-xs font-bold text-zinc-400">${(book.price / 100).toFixed(2)}</p>
+                                                <p className="text-sm font-black text-zinc-100">${(book.price / 100).toFixed(2)}</p>
                                             </div>
                                         ))}
                                         {myUploadedBooks.length === 0 && (
-                                            <div className="py-12 text-center border border-dashed border-border rounded-lg">
-                                                <p className="text-xs text-zinc-500 font-bold uppercase tracking-widest">No Active Assets</p>
+                                            <div className="py-12 text-center border-2 border-dashed border-zinc-800 rounded-2xl">
+                                                <p className="text-xs text-zinc-500 font-black uppercase tracking-[0.2em]">No Active Assets</p>
                                             </div>
                                         )}
                                     </div>

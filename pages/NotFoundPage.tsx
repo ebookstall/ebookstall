@@ -1,6 +1,6 @@
 import React from 'react';
 import * as ReactRouterDOM from 'react-router-dom';
-import CoAuthor from '../components/CoAuthor';
+import { IconAlertCircle } from '../constants';
 import { Button } from '../components/ui/button';
 
 const { useNavigate } = ReactRouterDOM as any;
@@ -17,9 +17,7 @@ const NotFoundPage: React.FC = () => {
             </div>
 
             <div className="relative z-10 animate-fade-in flex flex-col items-center">
-                <div className="mb-12 p-8 bg-white/5 border border-white/10 rounded-full backdrop-blur-3xl shadow-3xl">
-                    <CoAuthor size="lg" />
-                </div>
+                    <IconAlertCircle className="w-16 h-16 text-zinc-600" />
 
                 <div className="relative mb-12">
                     <h1 className="text-8xl md:text-[14rem] font-serif font-bold text-white leading-none tracking-tighter opacity-5 select-none italic">404</h1>

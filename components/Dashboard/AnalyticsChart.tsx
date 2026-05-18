@@ -50,7 +50,7 @@ const AnalyticsChart: React.FC<AnalyticsChartProps> = ({ title = "Performance Tr
                 <YAxis 
                     stroke="#27272a" 
                     tick={{ fill: '#3f3f46', fontSize: 10, fontWeight: 700 }}
-                    tickFormatter={(value) => `${value >= 1000 ? (value/1000).toFixed(0) + 'k' : value}`} 
+                    tickFormatter={(value: any) => `${value >= 1000 ? (value/1000).toFixed(0) + 'k' : value}`} 
                     axisLine={false}
                     tickLine={false}
                 />
@@ -63,7 +63,7 @@ const AnalyticsChart: React.FC<AnalyticsChartProps> = ({ title = "Performance Tr
                         boxShadow: '0 10px 40px rgba(0,0,0,0.8)'
                     }}
                     itemStyle={{ color: '#fafafa', fontSize: '10px', fontWeight: 700 }}
-                    labelStyle={{ color: '#52525b', fontSize: '9px', fontWeight: 800, marginBottom: '6px', textTransform: 'uppercase', tracking: '0.1em' }}
+                    labelStyle={{ color: '#52525b', fontSize: '9px', fontWeight: 800, marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.1em' }}
                 />
                 <Area 
                     type="monotone" 

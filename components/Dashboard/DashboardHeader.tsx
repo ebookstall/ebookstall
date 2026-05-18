@@ -1,11 +1,10 @@
 import React from 'react';
-import { cn } from '../../lib/utils';
+
 import { Button } from '../../components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '../../components/ui/avatar';
 import { 
     IconSearch, 
-    IconBell,
-    IconPlus
+    IconBell
 } from '../../constants';
 import { User } from '../../types';
 

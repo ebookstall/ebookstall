@@ -1,30 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --background: 240 10% 3.9%;
+  --background: 0 0% 2%;
   --foreground: 0 0% 98%;
-  --card: 240 10% 3.9%;
+  --card: 0 0% 3%;
   --card-foreground: 0 0% 98%;
-  --popover: 240 10% 3.9%;
+  --popover: 0 0% 3%;
   --popover-foreground: 0 0% 98%;
   --primary: 0 0% 98%;
   --primary-foreground: 240 5.9% 10%;
-  --secondary: 240 3.7% 15.9%;
+  --secondary: 0 0% 8%;
   --secondary-foreground: 0 0% 98%;
-  --muted: 240 3.7% 15.9%;
+  --muted: 0 0% 8%;
   --muted-foreground: 240 5% 64.9%;
-  --accent: 240 3.7% 15.9%;
+  --accent: 142.1 76.2% 36.3%; /* Emerald accent */
   --accent-foreground: 0 0% 98%;
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
-  --border: 240 3.7% 15.9%;
-  --input: 240 3.7% 15.9%;
-  --ring: 240 4.9% 83.9%;
+  --border: 0 0% 12%;
+  --input: 0 0% 12%;
+  --ring: 0 0% 83.9%;
   --radius: 0.75rem;
 }
 
 body {
-  @apply bg-background text-foreground;
+  background-color: hsl(0 0% 2%);
+  color: hsl(0 0% 98%);
   font-feature-settings: "rlig" 1, "calt" 1;
 }
 
@@ -33,6 +34,52 @@ body {
     background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
     background-size: 24px 24px;
   }
+  
+  .glass-panel {
+    @apply bg-white/[0.02] border border-white/[0.05] backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.5)];
+  }
+
+  .glass-card {
+    @apply bg-gradient-to-b from-white/[0.04] to-transparent border border-white/[0.05] backdrop-blur-md;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px rgba(255,255,255,0.3);
+  }
+
+  .accent-glow {
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.15); /* Emerald glow */
+  }
+}
+
+@layer components {
+  .premium-input {
+    @apply w-full bg-zinc-950/50 border border-zinc-800 rounded-xl px-4 py-3 text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:ring-1 focus:ring-emerald-500/50 focus:border-emerald-500/50 transition-all font-medium;
+  }
+  
+  .premium-label {
+    @apply block text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-2 ml-1;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulse-glow {
+  0% { opacity: 0.5; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.5; transform: scale(0.98); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
 }
 
 /* Custom Scrollbar for Cinematic Look */

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { cn } from '../../lib/utils';
 import { Button } from '../../components/ui/button';
 import { ScrollArea } from '../../components/ui/scroll-area';
@@ -8,7 +8,7 @@ import {
     IconBook, 
     IconHeart, 
     IconSettings, 
-    IconLogout,
+    IconLogOut,
     IconTrendingUp,
     IconPlus,
     IconActivity,
@@ -236,7 +236,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ userType, activeSec
                     )}
                     onClick={handleLogout}
                 >
-                    <IconLogout className={cn("h-4 w-4 text-zinc-600 group-hover:text-zinc-300", !isCollapsed && "mr-3")} />
+                    <IconLogOut className={cn("h-4 w-4 text-zinc-600 group-hover:text-zinc-300", !isCollapsed && "mr-3")} />
                     {!isCollapsed && <span>Sign Out</span>}
                 </button>
             </div>

@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { useAppContext } from '../../contexts/AppContext';
 import { EBook, User, UserType } from '../../types';
-import { IconBook, IconLogout, IconSettings, IconCheck, IconRocket, IconEdit, IconChevronRight, IconStore } from '../../constants';
+import { IconBook, IconLogOut, IconSettings, IconCheck, IconRocket, IconEdit, IconChevronRight, IconStore } from '../../constants';
 import * as ReactRouterDOM from 'react-router-dom';
 import BookCard from '../BookCard';
 import DashboardSidebar from './DashboardSidebar';

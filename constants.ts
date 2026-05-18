@@ -44,7 +44,33 @@ import {
   Brain,
   Wand2,
   Mic,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Upload,
+  Wallet,
+  ShieldCheck,
+  Store,
+  Bell,
+  ChevronDown,
+  Heart,
+  TrendingUp,
+  Activity,
+  Briefcase,
+  Users,
+  Tag,
+  Receipt,
+  Ticket,
+  ChevronLeft,
+  CloudUpload,
+  RotateCcw,
+  Lock,
+  Lock,
+  PenTool,
+  LayoutDashboard,
+  Link,
+  Globe,
+  ArrowLeft,
+  Send,
+  Feather
 } from 'lucide-react';
 
 export const IconRocket = Rocket;
@@ -93,6 +119,31 @@ export const IconBrain = Brain;
 export const IconWand = Wand2;
 export const IconMic = Mic;
 export const IconImage = ImageIcon;
+export const IconUpload = Upload;
+export const IconWallet = Wallet;
+export const IconShieldCheck = ShieldCheck;
+export const IconStore = Store;
+export const IconBell = Bell;
+export const IconChevronDown = ChevronDown;
+export const IconHeart = Heart;
+export const IconTrendingUp = TrendingUp;
+export const IconActivity = Activity;
+export const IconBriefcase = Briefcase;
+export const IconUsers = Users;
+export const IconTag = Tag;
+export const IconReceipt = Receipt;
+export const IconTicket = Ticket;
+export const IconChevronLeft = ChevronLeft;
+export const IconCloudUpload = CloudUpload;
+export const IconRotateCcw = RotateCcw;
+export const IconLock = Lock;
+export const IconPenTip = PenTool;
+export const IconDashboard = LayoutDashboard;
+export const IconLink = Link;
+export const IconGlobe = Globe;
+export const IconArrowLeft = ArrowLeft;
+export const IconSend = Send;
+export const IconFeather = Feather;
 
 // Metadata Constants
 export const APP_NAME = "EbookStudio";

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAppContext } from '../contexts/AppContext';
 import { 
-    IconShoppingCart, IconTrash, IconRazorpay, IconRocket, 
+    IconShoppingCart, IconTrash2, IconRocket, 
     IconStore, IconCreditCard, IconArrowRight, IconShieldCheck,
     IconChevronLeft
 } from '../constants';
@@ -273,7 +273,7 @@ const CheckoutPage: React.FC = () => {
                                 </Button>
                                 
                                 <div className="flex items-center justify-center gap-6 py-2 opacity-40 grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700">
-                                    <IconRazorpay className="h-4 w-auto text-zinc-100" />
+                                    <div className="text-[10px] font-black uppercase tracking-widest text-zinc-100">Razorpay</div>
                                     <div className="h-3 w-px bg-zinc-800" />
                                     <div className="flex items-center gap-2">
                                         <IconCreditCard className="w-4 h-4 text-zinc-100" />
