@@ -327,12 +327,12 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   }
 
   const handleEmailLogin = async (email: string, password: string): Promise<{success: boolean, message?: string}> => {
-      if (email === 'reviewer@ebookstudio.com' && password === 'EbookReviewer2024!') {
+      if (email === 'reviewer@ebookstall.com' && password === 'EbookReviewer2024!') {
           const reviewerUser: Seller = {
               id: 'razorpay-reviewer-id',
               name: 'Razorpay Reviewer',
-              email: 'reviewer@ebookstudio.com',
-              payoutEmail: 'reviewer@ebookstudio.com',
+              email: 'reviewer@ebookstall.com',
+              payoutEmail: 'reviewer@ebookstall.com',
               uploadedBooks: allBooks.slice(0, 3),
               isVerified: true,
               isAdmin: false,
@@ -398,9 +398,9 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         const options = {
             key: RAZORPAY_KEY_ID,
             subscription_id: subscription.razorpaySubscriptionId,
-            name: "EbookStudio Pro",
+            name: "EbookStall Pro",
             description: "Direct Ebook Marketplace Subscription",
-            image: "https://ebookstudio.vercel.app/logo.png",
+            image: "https://ebookstall.vercel.app/logo.png",
             handler: function (response: any) {
                 setCurrentUserState({ ...seller, subscription: subscription });
                 alert("Subscription activated successfully!");

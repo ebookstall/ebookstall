@@ -32,7 +32,7 @@ const Navbar: React.FC = () => {
                 <div className="w-7 h-7 bg-zinc-100 rounded flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-lg">
                     <span className="text-zinc-950 font-black text-[10px]">E</span>
                 </div>
-                <span className="text-base font-bold tracking-tighter text-zinc-100">EbookStudio</span>
+                <span className="text-base font-bold tracking-tighter text-zinc-100">EbookStall</span>
             </Link>
 
             {/* Navigation Links */}
@@ -110,14 +110,14 @@ const Navbar: React.FC = () => {
                             <div className="w-8 h-8 bg-zinc-100 rounded flex items-center justify-center">
                                 <span className="text-zinc-950 font-black text-sm">E</span>
                             </div>
-                            <span className="text-lg font-bold tracking-tighter text-zinc-100">EbookStudio</span>
+                            <span className="text-lg font-bold tracking-tighter text-zinc-100">EbookStall</span>
                         </div>
                         <button onClick={() => setMobileMenuOpen(false)} className="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-100">
                             <IconX className="w-5 h-5"/>
                         </button>
                     </div>
 
-                    <div className="flex flex-col gap-8">
+                    <div className="flex flex-col gap-8 flex-1">
                         {[
                             { label: "Marketplace", href: "/store" },
                             { label: "Pricing", href: "/pricing" },
@@ -133,12 +133,39 @@ const Navbar: React.FC = () => {
                             </Link>
                         ))}
                         
-                        {!currentUser && (
+                        <div className="h-px bg-zinc-800 my-4" />
+
+                        <Link 
+                            to="/checkout" 
+                            onClick={() => setMobileMenuOpen(false)} 
+                            className="flex items-center justify-between text-3xl font-bold text-zinc-100 hover:text-zinc-500 transition-colors tracking-tight group"
+                        >
+                            <div className="flex items-center gap-4">
+                                <IconShoppingCart className="w-8 h-8 group-hover:scale-110 transition-transform" />
+                                Cart
+                            </div>
+                            {cart.length > 0 && (
+                                <span className="bg-zinc-100 text-zinc-950 px-3 py-1 text-sm font-black flex items-center justify-center rounded-full">
+                                    {cart.length}
+                                </span>
+                            )}
+                        </Link>
+                    </div>
+
+                    <div className="mt-auto pt-8 border-t border-zinc-800">
+                        {currentUser ? (
                             <Button 
-                              onClick={() => { setMobileMenuOpen(false); navigate('/login'); }}
-                              className="h-14 rounded-md bg-zinc-100 text-zinc-950 text-lg font-bold mt-8 transition-all"
+                                onClick={() => { setMobileMenuOpen(false); navigate('/dashboard'); }}
+                                className="w-full h-14 rounded-md bg-zinc-100 text-zinc-950 text-lg font-bold transition-all"
                             >
-                              Get Started
+                                Open Dashboard
+                            </Button>
+                        ) : (
+                            <Button 
+                                onClick={() => { setMobileMenuOpen(false); navigate('/login'); }}
+                                className="w-full h-14 rounded-md bg-zinc-100 text-zinc-950 text-lg font-bold transition-all"
+                            >
+                                Get Started
                             </Button>
                         )}
                     </div>

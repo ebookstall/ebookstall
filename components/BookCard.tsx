@@ -60,8 +60,8 @@ const BookCard: React.FC<BookCardProps> = ({ book, onViewDetails, isPurchased })
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-t from-emerald-500/20 via-transparent to-transparent pointer-events-none mix-blend-screen" />
                 
                 {/* Floating Badge */}
-                <div className="absolute top-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out">
-                    <Badge className="bg-white/10 backdrop-blur-xl border border-white/20 px-3 py-1 text-[9px] font-black uppercase tracking-[0.2em] text-white shadow-xl">
+                <div className="absolute top-4 right-4 translate-y-0 md:translate-y-2 opacity-100 md:opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out">
+                    <Badge className="bg-black/50 backdrop-blur-xl border border-white/20 px-3 py-1 text-[9px] font-black uppercase tracking-[0.2em] text-white shadow-xl">
                         {book.genre}
                     </Badge>
                 </div>
@@ -99,10 +99,10 @@ const BookCard: React.FC<BookCardProps> = ({ book, onViewDetails, isPurchased })
                         variant={isPurchased ? "default" : "outline"}
                         onClick={handleAction}
                         className={cn(
-                            "h-10 px-4 rounded-xl text-[10px] font-black uppercase tracking-[0.1em] transition-all duration-300 z-20 relative",
+                            "h-12 md:h-10 px-4 md:px-5 rounded-xl text-[10px] font-black uppercase tracking-[0.1em] transition-all duration-300 z-20 relative shadow-lg",
                             isPurchased 
                                 ? "bg-white text-black hover:bg-zinc-200 hover:scale-105"
-                                : "bg-zinc-900/50 border-white/10 text-zinc-300 hover:text-white hover:bg-emerald-500 hover:border-emerald-500 hover:shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                                : "bg-zinc-900/80 border-white/20 text-zinc-300 hover:text-white hover:bg-emerald-500 hover:border-emerald-500 hover:shadow-[0_0_20px_rgba(16,185,129,0.3)]"
                         )}
                     >
                         {isPurchased ? (

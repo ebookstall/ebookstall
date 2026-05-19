@@ -9,7 +9,7 @@ const Footer: React.FC = () => {
 
   // HIDE FOOTER ON SPECIFIC PAGES
   if (
-    location.pathname === '/ebookstudio' ||
+    location.pathname === '/ebookstall' ||
     location.pathname.startsWith('/site/') || 
     location.pathname === '/dashboard' || 
     location.pathname.startsWith('/read/') ||
@@ -25,7 +25,7 @@ const Footer: React.FC = () => {
             <div className="col-span-1 md:col-span-2 space-y-6">
                 <div className="flex items-center gap-3">
                     <CoAuthor size="sm" className="shadow-lg shadow-white/5" />
-                    <span className="text-xl font-bold tracking-tighter text-zinc-100">EbookStudio</span>
+                    <span className="text-xl font-bold tracking-tighter text-zinc-100">EbookStall</span>
                 </div>
                 <p className="text-zinc-500 text-sm max-w-sm font-medium leading-relaxed">
                     The professional sanctuary for high-fidelity literature. Publish your stories with AI precision and reach a global audience.
@@ -59,7 +59,7 @@ const Footer: React.FC = () => {
 
         <div className="max-w-7xl mx-auto pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-6 relative z-10">
             <div className="flex flex-col gap-1 text-center md:text-left">
-                <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-widest">&copy; {new Date().getFullYear()} EbookStudio. All rights reserved.</p>
+                <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-widest">&copy; {new Date().getFullYear()} EbookStall. All rights reserved.</p>
                 <p className="text-zinc-700 text-[9px] font-bold uppercase tracking-widest">A product of OpenDev-Labs.</p>
             </div>
             

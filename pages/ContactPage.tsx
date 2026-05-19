@@ -54,12 +54,12 @@ const ContactPage: React.FC = () => {
                             <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-1">Email Protocol</p>
                             <p className="text-sm font-bold text-zinc-200 group-hover:text-white transition-colors">opendev-labs.help@gmail.com</p>
                         </a>
-                        <a href="https://ebookstudio.vercel.app" className="group p-8 bg-zinc-950 border border-zinc-800 rounded-xl hover:border-zinc-600 transition-all">
+                        <a href="https://ebookstall.vercel.app" className="group p-8 bg-zinc-950 border border-zinc-800 rounded-xl hover:border-zinc-600 transition-all">
                             <div className="w-12 h-12 bg-zinc-900 rounded-lg flex items-center justify-center mb-6 group-hover:bg-zinc-100 group-hover:text-zinc-950 transition-all">
                                 <IconGlobe className="w-5 h-5" />
                             </div>
                             <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-1">Digital Domain</p>
-                            <p className="text-sm font-bold text-zinc-200 group-hover:text-white transition-colors">ebookstudio.vercel.app</p>
+                            <p className="text-sm font-bold text-zinc-200 group-hover:text-white transition-colors">ebookstall.vercel.app</p>
                         </a>
                     </div>
                 </section>
@@ -105,7 +105,7 @@ const ContactPage: React.FC = () => {
         {/* Footer Note */}
         <footer className="pt-24 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="space-y-1 text-center md:text-left">
-                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-700">EbookStudio Enterprise Support</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-700">EbookStall Enterprise Support</p>
                 <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-800">Part of the OpenDev-Labs Infrastructure</p>
             </div>
             <div className="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center">

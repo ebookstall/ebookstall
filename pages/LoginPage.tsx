@@ -49,7 +49,7 @@ const LoginPage: React.FC = () => {
                          <div className="w-10 h-10 bg-zinc-100 rounded-lg flex items-center justify-center">
                             <span className="text-zinc-950 font-black text-xl">E</span>
                         </div>
-                        <span className="text-xl font-bold tracking-tighter">EbookStudio</span>
+                        <span className="text-xl font-bold tracking-tighter">EbookStall</span>
                     </div>
                     <h1 className="text-2xl font-bold tracking-tight">Sign in to your account</h1>
                     <p className="text-sm text-zinc-500">Enter your credentials to access the studio.</p>

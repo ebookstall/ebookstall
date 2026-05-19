@@ -1,9 +1,9 @@
 
 // This service handles interactions with GitHub (Database) and Google Services (Docs, Drive)
-// Based on the "GitHub-Powered Ebook Studio" architecture.
+// Based on the "GitHub-Powered Ebook Stall" architecture.
 
 const GITHUB_API_BASE = "https://api.github.com";
-const REPO_OWNER = "ebookstudio";
+const REPO_OWNER = "ebookstall";
 const REPO_NAME = "user-data";
 
 // --- GitHub as Database ---
@@ -19,8 +19,8 @@ export const saveUserDataToGitHub = async (username: string, data: any): Promise
   // SIMULATION MODE: Persist to LocalStorage to mimic a deployed site
   // This allows the "Live Site" (HostingPreviewPage) to actually load this data in a new tab.
   try {
-      // Key format: ebookstudio_site_{slug}
-      localStorage.setItem(`ebookstudio_site_${username}`, JSON.stringify(data));
+      // Key format: ebookstall_site_{slug}
+      localStorage.setItem(`ebookstall_site_${username}`, JSON.stringify(data));
       
       // Simulate network latency
       await new Promise(resolve => setTimeout(resolve, 1500));
@@ -28,7 +28,7 @@ export const saveUserDataToGitHub = async (username: string, data: any): Promise
       return { 
           success: true, 
           message: "Synchronized to Vercel Protocol",
-          url: `https://ebookstudio.vercel.app/site/${username}`
+          url: `https://ebookstall.vercel.app/site/${username}`
       };
   } catch (e) {
       console.error("Deployment failed", e);
@@ -39,7 +39,7 @@ export const saveUserDataToGitHub = async (username: string, data: any): Promise
 export const loadUserProfileFromGitHub = async (username: string) => {
     // 1. Try to load from our Simulated "Cloud" (LocalStorage)
     try {
-        const localData = localStorage.getItem(`ebookstudio_site_${username}`);
+        const localData = localStorage.getItem(`ebookstall_site_${username}`);
         if (localData) {
             return JSON.parse(localData);
         }

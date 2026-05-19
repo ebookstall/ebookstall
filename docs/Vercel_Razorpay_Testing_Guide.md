@@ -4,7 +4,7 @@ Testing payments, subscriptions, and webhooks safely without affecting your prod
 
 ## 1. Understanding Vercel Preview Deployments
 
-Every time you open a Pull Request (or push to a non-production branch), Vercel automatically generates a **Preview Deployment** with a unique URL (e.g., `https://ebookstudio-lapxaprpb-ebookstudio.vercel.app`). 
+Every time you open a Pull Request (or push to a non-production branch), Vercel automatically generates a **Preview Deployment** with a unique URL (e.g., `https://ebookstall-lapxaprpb-ebookstall.vercel.app`). 
 
 This environment acts identically to production but is entirely isolated, allowing you to safely test new features.
 
@@ -30,13 +30,13 @@ Razorpay uses webhooks to notify your application of asynchronous events (like a
 2. Go to **Account & Settings** > **Webhooks**.
 3. Click **Add New Webhook**.
 4. Enter the Webhook URL using your Vercel preview domain:
-   `https://ebookstudio-lapxaprpb-ebookstudio.vercel.app/api/razorpay-webhook`
+   `https://ebookstall-lapxaprpb-ebookstall.vercel.app/api/razorpay-webhook`
 5. Select the relevant events (e.g., `subscription.charged`, `payment.captured`).
 6. Enter a secret (this should match your `RAZORPAY_WEBHOOK_SECRET` environment variable).
 7. Save.
 
 > [!IMPORTANT]  
-> Because Vercel generates a new URL for every commit, you will need to update the webhook URL in the Razorpay Test Dashboard each time you want to test against a *new* preview deployment. Alternatively, you can configure a fixed preview domain (e.g., `staging.ebookstudio.com`) mapped to a specific `staging` branch to avoid updating this manually.
+> Because Vercel generates a new URL for every commit, you will need to update the webhook URL in the Razorpay Test Dashboard each time you want to test against a *new* preview deployment. Alternatively, you can configure a fixed preview domain (e.g., `staging.ebookstall.com`) mapped to a specific `staging` branch to avoid updating this manually.
 
 ## 4. Database Isolation
 

@@ -58,9 +58,9 @@ const PricingPage: React.FC = () => {
           key: RAZORPAY_KEY_ID,
           amount: amount * 100, 
           currency: "INR",
-          name: "EbookStudio",
+          name: "EbookStall",
           description: `Pro Access (${billingCycle})`,
-          image: "https://ebookstudio.vercel.app/logo.png",
+          image: "https://ebookstall.vercel.app/logo.png",
           handler: function (response: any) {
               upgradeToSeller();
               navigate('/dashboard');
@@ -245,7 +245,7 @@ const PricingPage: React.FC = () => {
                     <p className="text-zinc-500 text-lg font-medium max-w-xl mx-auto">Join the next generation of digital architects today.</p>
                 </div>
                 <Button 
-                    onClick={() => navigate('/ebookstudio')}
+                    onClick={() => navigate('/ebookstall')}
                     className="h-12 px-12 rounded-md bg-zinc-100 text-zinc-950 hover:bg-zinc-200 text-xs font-bold uppercase tracking-widest transition-all shadow-xl flex items-center justify-center gap-3 mx-auto"
                 >
                     Launch Studio <IconArrowUpRight className="w-4 h-4" />

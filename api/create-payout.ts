@@ -57,7 +57,7 @@ async function getOrCreateFundAccount(sellerId: string, upiId: string) {
         method: 'POST',
         body: JSON.stringify({
             name: `Seller ${sellerId}`,
-            email: `seller_${sellerId}@ebookstudio.app`,
+            email: `seller_${sellerId}@ebookstall.app`,
             type: 'vendor',
             reference_id: sellerId
         })

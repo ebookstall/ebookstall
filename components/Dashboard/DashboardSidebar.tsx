@@ -97,7 +97,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ userType, activeSec
                         <div className="w-5 h-5 rounded-full border-2 border-zinc-500 flex items-center justify-center group-hover:border-zinc-100 transition-colors">
                             <div className="w-2 h-2 rounded-full bg-zinc-500 group-hover:bg-zinc-100 transition-colors" />
                         </div>
-                        <span className="font-bold text-sm tracking-tight text-zinc-100">EbookStudio</span>
+                        <span className="font-bold text-sm tracking-tight text-zinc-100">EbookStall</span>
                     </div>
                 )}
                 <button 
@@ -112,7 +112,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ userType, activeSec
                 {/* Quick Create Section */}
                 <div className={cn("mb-6 flex gap-1", isCollapsed && "flex-col items-center gap-2")}>
                     <Button 
-                        onClick={() => navigate('/ebookstudio')}
+                        onClick={() => navigate('/ebookstall')}
                         title="Quick Create"
                         className={cn(
                             "h-9 rounded-md bg-zinc-800 text-zinc-200 hover:bg-zinc-700 border border-zinc-700/30 shadow-sm transition-all",

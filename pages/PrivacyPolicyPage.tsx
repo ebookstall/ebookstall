@@ -115,7 +115,7 @@ const PrivacyPolicyPage: React.FC = () => {
         {/* Footer Note */}
         <footer className="pt-24 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="space-y-1 text-center md:text-left">
-                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-700">Secured by EbookStudio Neural Engine</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-700">Secured by EbookStall Neural Engine</p>
                 <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-800">ISO/DATA Compliant (Draft)</p>
             </div>
             <div className="flex gap-4">

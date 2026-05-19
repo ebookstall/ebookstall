@@ -51,11 +51,11 @@ const CheckoutPage: React.FC = () => {
                 key: RAZORPAY_KEY_ID,
                 amount: orderData.amount,
                 currency: orderData.currency || "INR",
-                name: "EbookStudio",
+                name: "EbookStall",
                 description: isDemo 
                     ? `[DEMO MODE] Purchase of ${cart.length} Ebooks`
                     : `Purchase of ${cart.length} Professional Ebooks`,
-                image: "https://ebookstudio.vercel.app/logo.png",
+                image: "https://ebookstall.vercel.app/logo.png",
                 order_id: orderData.id,
                 handler: async function (response: any) {
                     if (isDemo) {
@@ -171,7 +171,7 @@ const CheckoutPage: React.FC = () => {
                             <IconChevronLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" /> 
                             Back to Store
                         </button>
-                        <h1 className="text-zinc-100 text-6xl md:text-8xl font-black tracking-tighter leading-[0.8] animate-in fade-in slide-in-from-left duration-700">
+                        <h1 className="text-zinc-100 text-5xl md:text-8xl font-black tracking-tighter leading-[0.8] animate-in fade-in slide-in-from-left duration-700">
                             Secure <br />
                             <span className="text-zinc-500">Checkout.</span>
                         </h1>

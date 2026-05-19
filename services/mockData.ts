@@ -22,9 +22,9 @@ export const mockEBooks: EBook[] = [
   },
   {
     id: 'manual-01',
-    title: "EbookStudio Professional Guide",
-    author: 'EbookStudio Team',
-    description: 'The official documentation for the EbookStudio platform. Learn how to upload, sell, and manage your professional digital assets.',
+    title: "EbookStall Professional Guide",
+    author: 'EbookStall Team',
+    description: 'The official documentation for the EbookStall platform. Learn how to upload, sell, and manage your professional digital assets.',
     price: 0,
     coverImageUrl: 'https://images.unsplash.com/photo-1555421689-491a97ff2040?auto=format&fit=crop&q=80&w=800', 
     genre: 'Technology',
@@ -35,7 +35,7 @@ export const mockEBooks: EBook[] = [
         id: 'p1',
         pageNumber: 1,
         title: 'Welcome to the Platform',
-        content: `# Welcome to EbookStudio\n\n**The Direct Ebook Marketplace.**\n\nEbookStudio is a professional environment designed for authors and creators who want total control over their distribution. No complex publishing houses, just a direct link between you and your readers.\n\n![Marketplace](https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1000)\n\n### Core Philosophy\n\nWe believe in direct commerce. Upload your PDF, set your price, and get paid directly via Razorpay. We take a minimal platform fee, ensuring you keep the lion's share of your creative output.\n\n### In This Manual\n\nOver the next few pages, we will cover:\n- The Seller Dashboard\n- Uploading your Ebooks\n- Payment Integration with Razorpay\n- Tracking your Sales`
+        content: `# Welcome to EbookStall\n\n**The Direct Ebook Marketplace.**\n\nEbookStall is a professional environment designed for authors and creators who want total control over their distribution. No complex publishing houses, just a direct link between you and your readers.\n\n![Marketplace](https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1000)\n\n### Core Philosophy\n\nWe believe in direct commerce. Upload your PDF, set your price, and get paid directly via Razorpay. We take a minimal platform fee, ensuring you keep the lion's share of your creative output.\n\n### In This Manual\n\nOver the next few pages, we will cover:\n- The Seller Dashboard\n- Uploading your Ebooks\n- Payment Integration with Razorpay\n- Tracking your Sales`
       },
       {
         id: 'p2',
@@ -52,7 +52,7 @@ const defaultCreatorSiteConfig: CreatorSiteConfig = {
   slug: 'admin',
   theme: 'dark-minimal',
   profileImageUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=200',
-  displayName: 'EbookStudio Team',
+  displayName: 'EbookStall Team',
   tagline: 'Official Marketplace Updates',
   showcasedBookIds: ['quantum-01', 'manual-01'], 
 };
@@ -60,16 +60,16 @@ const defaultCreatorSiteConfig: CreatorSiteConfig = {
 // Standard Admin/Seller
 export const mockSeller: Seller = {
   id: 'seller_admin',
-  name: 'EbookStudio Official',
-  username: '@ebookstudio_hq',
-  email: 'admin@ebookstudio.com',
-  payoutEmail: 'finance@ebookstudio.com',
+  name: 'EbookStall Official',
+  username: '@ebookstall_hq',
+  email: 'admin@ebookstall.com',
+  payoutEmail: 'finance@ebookstall.com',
   uploadedBooks: mockEBooks, 
   creatorSite: defaultCreatorSiteConfig,
   isVerified: true,
   profileImageUrl: defaultCreatorSiteConfig.profileImageUrl,
   coverImageUrl: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200',
-  bio: "The official account for EbookStudio marketplace management."
+  bio: "The official account for EbookStall marketplace management."
 };
 
 // ROOT OWNER ADMIN
@@ -97,7 +97,7 @@ export const mockUser: User = {
   id: 'user_admin',
   name: 'Admin User',
   username: '@admin',
-  email: 'admin@ebookstudio.com',
+  email: 'admin@ebookstall.com',
   purchaseHistory: [mockEBooks[0]], 
   purchasedBookIds: [mockEBooks[0].id],
   wishlist: [],

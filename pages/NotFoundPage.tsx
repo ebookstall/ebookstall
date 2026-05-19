@@ -39,7 +39,7 @@ const NotFoundPage: React.FC = () => {
             </div>
 
             <div className="absolute bottom-12 left-0 right-0 text-center">
-                <span className="text-[10px] font-bold text-zinc-800 uppercase tracking-widest italic">EbookStudio v1.2</span>
+                <span className="text-[10px] font-bold text-zinc-800 uppercase tracking-widest italic">EbookStall v1.2</span>
             </div>
         </div>
     );

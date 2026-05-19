@@ -146,5 +146,5 @@ export const IconSend = Send;
 export const IconFeather = Feather;
 
 // Metadata Constants
-export const APP_NAME = "EbookStudio";
+export const APP_NAME = "EbookStall";
 export const RAZORPAY_KEY_ID = "rzp_test_example"; // User should replace this

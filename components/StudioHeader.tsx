@@ -30,7 +30,7 @@ const StudioHeader: React.FC<StudioHeaderProps> = ({ children }) => {
                 <Link to="/" className="flex items-center gap-3 group">
                     <CoAuthor size="sm" className="rounded-md shadow-lg shadow-white/5" />
                     <div className="flex items-center gap-2">
-                        <span className="font-bold tracking-tighter text-lg text-zinc-100">EbookStudio</span>
+                        <span className="font-bold tracking-tighter text-lg text-zinc-100">EbookStall</span>
                         <span className="px-2 py-0.5 rounded-md bg-zinc-900 border border-border text-[9px] font-black uppercase tracking-[0.2em] text-zinc-500">Studio</span>
                     </div>
                 </Link>

@@ -112,7 +112,7 @@ const RefundPolicyPage: React.FC = () => {
         {/* Footer Note */}
         <footer className="pt-24 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="space-y-1 text-center md:text-left">
-                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-700">EbookStudio Transaction Safety</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-700">EbookStall Transaction Safety</p>
                 <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-800">Powered by Razorpay Ecosystem</p>
             </div>
             <div className="flex gap-4">

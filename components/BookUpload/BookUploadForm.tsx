@@ -91,7 +91,7 @@ const BookUploadForm: React.FC<BookUploadFormProps> = ({ onBookUploaded }) => {
   };
 
   return (
-    <div className="glass-panel rounded-3xl p-8 lg:p-14 relative overflow-hidden accent-glow">
+    <div className="glass-panel rounded-3xl p-6 lg:p-14 relative overflow-hidden accent-glow">
       {/* Decorative ambient background */}
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500/0 via-emerald-500/50 to-emerald-500/0" />
       <div className="absolute -top-40 -right-40 w-80 h-80 bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none" />
@@ -247,7 +247,7 @@ const BookUploadForm: React.FC<BookUploadFormProps> = ({ onBookUploaded }) => {
                 type="submit" 
                 disabled={isProcessingFile}
                 className={cn(
-                    "px-12 h-14 rounded-xl transition-all flex items-center justify-center gap-4 text-xs font-black uppercase tracking-[0.2em] shadow-xl",
+                    "w-full md:w-auto px-12 h-14 rounded-xl transition-all flex items-center justify-center gap-4 text-xs font-black uppercase tracking-[0.2em] shadow-xl",
                     isProcessingFile 
                         ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 cursor-wait" 
                         : "bg-emerald-500 text-zinc-950 hover:bg-emerald-400 hover:shadow-[0_0_30px_rgba(16,185,129,0.3)] hover:-translate-y-1"

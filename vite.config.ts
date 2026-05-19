@@ -4,7 +4,7 @@ import path from 'path';
 
 export default defineConfig({
   plugins: [react()],
-  // Set base to '/' for root domain hosting (ebookstudio)
+  // Set base to '/' for root domain hosting (ebookstall)
   base: '/',
   resolve: {
     alias: {

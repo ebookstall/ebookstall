@@ -139,7 +139,7 @@ const CreatorSitePage: React.FC = () => {
             &copy; {new Date().getFullYear()} {siteConfig.displayName || seller.name}
         </p>
         <p className="text-zinc-600 text-[10px] font-black uppercase tracking-widest italic">
-            Architected by <Link to="/" target="_blank" rel="noopener noreferrer" className="text-white hover:text-purple-500 transition-colors">EbookStudio</Link>
+            Architected by <Link to="/" target="_blank" rel="noopener noreferrer" className="text-white hover:text-purple-500 transition-colors">EbookStall</Link>
         </p>
       </footer>
     </div>
